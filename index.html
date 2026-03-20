@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gonzaguinha - O Eterno Aprendiz</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+    <div class="d-flex justify-content-center my-4">
+        <button class="btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidenav-1">
+            <i class="fas fa-bars fa-xl"></i>
+        </button>
+    </div>
+
+    <div class="alert alert-info custom-title text-center alert-dismissible fade show custom-glass mx-3">
+        É bonita, é bonita e é bonita!
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="offcanvas offcanvas-start custom-glass" tabindex="-1" id="sidenav-1">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title custom-title">Sumário</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body text-center">
+            <ul class="list-unstyled">
+                <li class="mb-3">
+                    <a href="#autor" class="text-decoration-none text-dark d-block fw-bold fs-5">Autor</a>
+                </li>
+                <li class="mb-3">
+                    <a href="#discos" class="text-decoration-none text-muted d-block fs-5">Discografia</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <button id="backToTop" class="btn custom-glass back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div
+        class="container-fluid px-0 hero-section d-flex flex-column justify-content-center align-items-center text-center">
+        <h1 class="title display-1 custom-title">O Que É o Que É</h1>
+        <a class="text-decoration-none" href="https://www.ebiografia.com/gonzaguinha/" target="_blank">
+            <h3 class="text-body-secondary" style="margin-top: 10px;">Gonzaguinha</h3>
+        </a>
+    </div>
+
+    <section class="lyrics-container text-center py-5">
+        <p class="lyric-line">Eu fico com a pureza</p>
+        <p class="lyric-line">Da resposta das crianças</p>
+        <p class="lyric-line text-primary">É a vida, é bonita e é bonita!</p>
+        <p class="lyric-line fw-bold">Viver e não ter a vergonha / De ser feliz</p>
+        <p class="lyric-line">Cantar e cantar e cantar</p>
+        <p class="lyric-line font-italic italic">A beleza de ser um eterno aprendiz</p>
+    </section>
+
+    <div style="height: 20vh;"></div>
+
+    <div id="autor" class="container mt-4 reveal-content">
+        <div class="row">
+            <div class="col-12">
+                <div class="card mb-4 custom-glass p-4">
+                    <div class="card-body">
+                        <h1 class="custom-title text-center mb-5 display-4">Luiz Gonzaga Jr.</h1>
+                        <div class="row align-items-center">
+                            <div class="col-md-4 text-center text-md-start">
+                                <h6 class="card-text lh-lg">
+                                    <strong class="custom-title fs-4">Gonzaguinha</strong> foi um cantor intenso que
+                                    transformava sentimentos e críticas em músicas marcantes. Filho de Luiz Gonzaga,
+                                    virou uma voz forte na Ditadura Militar.
+                                </h6>
+                            </div>
+                            <div class="col-md-4 text-center my-4 my-md-0">
+                                <img class="img-fluid rounded-circle shadow mb-2" src="/images/gonzaguinha.jpg"
+                                    alt="gonzaguinha" style="max-width: 200px; border: 3px solid white;">
+                                <p class="small text-muted mb-0">O eterno aprendiz</p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <img src="/icons/sound.svg" alt="som" class="mb-2" style="width: 80px;">
+                                <a class="text-decoration-none text-dark d-block" href="https://youtu.be/wZL7EnZtBss"
+                                    target="_blank">
+                                    <h6 class="fw-bold">Escute "O Que É o Que É"</h6>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="text-center mt-4">
+                            <button class="button px-5 btn-aplaudir">Aplaudir</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Grid de Produtos -->
+    <div class="container-fluid py-5 overflow-hidden">
+        <h2 id="discos" class="custom-title text-center mb-5 display-4">Discografia Gonzaguinha Imortal</h2>
+
+        <div class="d-flex" id="vinil-track" style="gap: 2.5rem; white-space: nowrap; width: fit-content;">
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Corações Marginais">
+                </div>
+                <h5 class="fw-bold mb-0">Corações Marginais</h5>
+                <p class="text-muted small">1988</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Olho De Lince">
+                </div>
+                <h5 class="fw-bold mb-0">Olho De Lince</h5>
+                <p class="text-muted small">1985</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Grávido">
+                </div>
+                <h5 class="fw-bold mb-0">Grávido</h5>
+                <p class="text-muted small">1984</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Alô, alô Brasil">
+                </div>
+                <h5 class="fw-bold mb-0">Alô, alô Brasil</h5>
+                <p class="text-muted small">1983</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Caminhos do Coração">
+                </div>
+                <h5 class="fw-bold mb-0">Caminhos do Coração</h5>
+                <p class="text-muted small">1982</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Coisa Mais Maior">
+                </div>
+                <h5 class="fw-bold mb-0">Coisa Mais Maior...</h5>
+                <p class="text-muted small">1981</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="De Volta ao Começo">
+                </div>
+                <h5 class="fw-bold mb-0">De Volta ao Começo</h5>
+                <p class="text-muted small">1980</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Gonzaguinha da Vida">
+                </div>
+                <h5 class="fw-bold mb-0">Gonzaguinha da Vida</h5>
+                <p class="text-muted small">1979</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Moleque Gonzaguinha">
+                </div>
+                <h5 class="fw-bold mb-0">Moleque Gonzaguinha</h5>
+                <p class="text-muted small">1977</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Começaria Tudo Outra Vez">
+                </div>
+                <h5 class="fw-bold mb-0">Começaria Tudo...</h5>
+                <p class="text-muted small">1976</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Plano de Vôo">
+                </div>
+                <h5 class="fw-bold mb-0">Plano de Vôo</h5>
+                <p class="text-muted small">1975</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+            <div class="vinil-card custom-glass p-3 text-center" style="min-width: 250px;">
+                <div class="vinil-wrapper mb-3 shadow">
+                    <img src="/images/vinil.webp" class="img-fluid rounded-circle" alt="Luiz Gonzaga Jr.">
+                </div>
+                <h5 class="fw-bold mb-0">Luiz Gonzaga Jr.</h5>
+                <p class="text-muted small">1973</p>
+                <button class="btn btn-dark btn-sm rounded-pill w-100 mt-2">Saiba Mais</button>
+            </div>
+
+        </div>
+    </div>
+    <div class="card custom-glass">
+        <div class="card-body text-center">
+            <h5 class="card-title">Links Rápidos</h5>
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action bg-transparent">Sobre Nós</a>
+                <a href="#" class="list-group-item list-group-item-action bg-transparent">Serviços</a>
+                <a href="#" class="list-group-item list-group-item-action bg-transparent">FAQ</a>
+            </div>
+        </div>
+    </div>
+    <!-- Modal de Contato -->
+    <div class="modal fade" id="contatoModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Entre em Contato</h5>
+                    <button type="button" class="putton" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome</label>
+                            <input type="text" class="form-control" id="nome" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailContato" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="emailContato" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensagem" class="form-label">Mensagem</label>
+                            <textarea class="form-control" id="mensagem" rows="3" required></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="button" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="button">Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white mt-5 py-3">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2025 Meu Site. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
