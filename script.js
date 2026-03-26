@@ -14,8 +14,8 @@ window.addEventListener('load', () => {
                 scrub: 0.5,
             }
         })
-        .fromTo(line, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1 })
-        .to(line, { opacity: 0, y: -50, duration: 1 }, "+=0.3");
+            .fromTo(line, { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 1 })
+            .to(line, { opacity: 0, y: -50, duration: 1 }, "+=0.3");
     });
 
     // --- 3. REVEAL DE CONTEÚDO ---
@@ -51,54 +51,49 @@ window.addEventListener('load', () => {
         track.addEventListener("mouseleave", () => tween.play());
     }
 
-    // --- 5. MENU OFFCANVAS (SOLUÇÃO DEFINITIVA) ---
-    const myOffcanvas = document.getElementById('sidenav-1');
-    if (myOffcanvas) {
-        const bsOffcanvas = bootstrap.Offcanvas.getOrCreateInstance(myOffcanvas);
-
-        document.querySelectorAll('.offcanvas-body a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-
-                // Bloqueia interações temporariamente para evitar o "pulo"
-                document.body.style.pointerEvents = "none";
-
-                bsOffcanvas.hide(); // Fecha o menu
-
-                // Espera a animação do Bootstrap sumir (aprox 350ms)
-                setTimeout(() => {
-                    if (targetElement) {
-                        gsap.to(window, {
-                            duration: 1.5,
-                            scrollTo: { y: targetElement, offsetY: 70, autoKill: false },
-                            ease: "power4.inOut",
-                            onComplete: () => {
-                                document.body.style.pointerEvents = "auto";
-                                ScrollTrigger.refresh();
-                            }
-                        });
-                    }
-                }, 400);
-            });
+    // --- 5. HANDLER DE ÂNCORAS (PREVINE JUMP AO TOPO) ---
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if (!hash || hash === '#') return;
+            
+            const target = document.querySelector(hash);
+            if (!target) return;
+            
+            e.preventDefault();
+            
+            // Fecha offcanvas se estiver aberto
+            const offcanvas = document.getElementById('sidenav-1');
+            if (offcanvas && offcanvas.classList.contains('show')) {
+                const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvas);
+                bsOffcanvas.hide();
+            }
+            
+            // Scroll suave após fechar o menu
+            setTimeout(() => {
+                gsap.to(window, {
+                    duration: 0.6,
+                    scrollTo: { y: target, offsetY: 70 },
+                    ease: 'power4.inOut'
+                });
+            }, 300);
         });
-    }
+    });
 
     // --- 6. BOTÃO VOLTAR AO TOPO ---
     const btnTop = document.getElementById("backToTop");
     if (btnTop) {
         window.addEventListener("scroll", () => {
-            if (window.scrollY > 400) gsap.to(btnTop, { autoAlpha: 1, y: 0 });
+            if (window.scrollY > 200) gsap.to(btnTop, { autoAlpha: 1, y: 0 });
             else gsap.to(btnTop, { autoAlpha: 0, y: 20 });
         });
         btnTop.addEventListener("click", () => {
-            gsap.to(window, { duration: 1.2, scrollTo: 0, ease: "power3.inOut" });
+            gsap.to(window, { duration: 0.2, scrollTo: 0, ease: "power3.inOut" });
         });
     }
 });
 
-// --- 7. CHUVA DE EMOJIS ---
+// --- 6. CHUVA DE EMOJIS ---
 function chuvaDeAplausos() {
     const duracao = 3000;
     const fim = Date.now() + duracao;
